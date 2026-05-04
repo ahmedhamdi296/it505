@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc">
+  <title id="title">ERD - HR System</title>
+  <desc id="desc">مخطط قاعدة البيانات يوضح العلاقة بين جدول الأقسام وجدول الموظفين مع تسميات عربية وإنجليزية.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1f3a5f" flood-opacity="0.12" />
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1f3a5f" flood-opacity="0.10" />
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#44607f" />
+    </marker>
+    <style>
+      @font-face {
+        font-family: 'Cairo';
+        src: url('../fonts/cairo-arabic.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400 800;
+      }
+      .title { font: 800 44px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 600 18px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #4b5563; }
+      .cardTitle { font: 800 24px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #1f2937; }
+      .cardSub { display: none; }
+      .rowText { font: 700 18px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #1f2937; }
+      .rowSub { display: none; }
+      .rowTag { font: 700 13px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #1f2937; }
+      .relation { font: 800 16px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #1f2937; }
+      .smallNote { font: 600 14px 'Cairo', 'Tahoma', Arial, sans-serif; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="#ffffff" />
+  <rect x="36" y="36" width="1328" height="788" rx="14" fill="#ffffff" stroke="#d1d5db" />
+
+  <text x="700" y="104" text-anchor="middle" class="title">مخطط قاعدة البيانات ERD</text>
+  <text x="700" y="144" text-anchor="middle" class="subtitle">قسم واحد إلى عدة موظفين</text>
+
+  <g>
+    <rect x="80" y="210" width="500" height="520" rx="10" fill="#ffffff" stroke="#d1d5db" />
+    <rect x="80" y="210" width="500" height="92" rx="10" fill="#f8fafc" stroke="#d1d5db" />
+    <text x="330" y="256" text-anchor="middle" class="cardTitle">جدول الأقسام (Departments)</text>
+    <text x="330" y="284" text-anchor="middle" class="cardSub">بيانات القسم الأساسية</text>
+
+    <g>
+      <rect x="108" y="330" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="108" y="402" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="108" y="474" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="108" y="546" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+    </g>
+
+    <circle cx="138" cy="359" r="12" fill="#1f3a5f" opacity="0.12" />
+    <text x="168" y="365" class="rowText">المعرف (ID)</text>
+    <rect x="464" y="343" width="70" height="30" rx="6" fill="#eef2ff" stroke="#d1d5db" />
+    <text x="499" y="364" text-anchor="middle" class="rowTag">PK</text>
+
+    <circle cx="138" cy="431" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="168" y="437" class="rowText">الكود (Code)</text>
+    <text x="288" y="437" class="rowSub">كود القسم</text>
+
+    <circle cx="138" cy="503" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="168" y="509" class="rowText">اسم القسم (Department Name)</text>
+    <text x="288" y="509" class="rowSub">اسم القسم</text>
+
+    <circle cx="138" cy="575" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="168" y="581" class="rowText">تاريخ الإنشاء (Created At)</text>
+    <text x="324" y="581" class="rowSub">تاريخ الإنشاء</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="820" y="210" width="500" height="520" rx="10" fill="#ffffff" stroke="#d1d5db" />
+    <rect x="820" y="210" width="500" height="92" rx="10" fill="#f8fafc" stroke="#d1d5db" />
+    <text x="1070" y="256" text-anchor="middle" class="cardTitle">جدول الموظفين (Employees)</text>
+    <text x="1070" y="284" text-anchor="middle" class="cardSub">كل موظف مرتبط بقسم واحد</text>
+
+    <g>
+      <rect x="848" y="330" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="848" y="402" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="848" y="474" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="848" y="546" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+      <rect x="848" y="618" width="444" height="58" rx="10" fill="#ffffff" stroke="#d1d5db" />
+    </g>
+
+    <circle cx="878" cy="359" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="908" y="365" class="rowText">المعرف (ID)</text>
+    <rect x="1174" y="343" width="70" height="30" rx="6" fill="#eef2ff" stroke="#d1d5db" />
+    <text x="1209" y="364" text-anchor="middle" class="rowTag">PK</text>
+
+    <circle cx="878" cy="431" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="908" y="437" class="rowText">الكود (Code)</text>
+    <text x="1028" y="437" class="rowSub">كود الموظف</text>
+
+    <circle cx="878" cy="503" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="908" y="509" class="rowText">الاسم الكامل (Full Name)</text>
+    <text x="1055" y="509" class="rowSub">اسم الموظف</text>
+
+    <circle cx="878" cy="575" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="908" y="581" class="rowText">تاريخ التعيين (Hire Date)</text>
+    <text x="1030" y="581" class="rowSub">تاريخ التعيين</text>
+
+    <circle cx="878" cy="647" r="12" fill="#2f5f8a" opacity="0.12" />
+    <text x="908" y="653" class="rowText">معرّف القسم (Department ID)</text>
+    <rect x="1174" y="635" width="70" height="30" rx="15" fill="#ecfdf5" />
+    <text x="1209" y="656" text-anchor="middle" class="rowTag">FK</text>
+  </g>
+
+  <path d="M 580 455 L 820 455" fill="none" stroke="#4a443b" stroke-width="4" stroke-linecap="round" />
+  <circle cx="612" cy="455" r="22" fill="#ffffff" stroke="#c8c0b3" stroke-width="2" />
+  <text x="612" y="461" text-anchor="middle" class="relation">1</text>
+  <circle cx="788" cy="455" r="22" fill="#ffffff" stroke="#c8c0b3" stroke-width="2" />
+  <text x="788" y="461" text-anchor="middle" class="relation">N</text>
+  <text x="700" y="522" text-anchor="middle" class="smallNote">قسم واحد يمكن أن يحتوي على عدة موظفين</text>
+
+  <rect x="396" y="720" width="608" height="58" rx="8" fill="#ffffff" stroke="#d1d5db" />
+  <text x="700" y="756" text-anchor="middle" class="smallNote">معرّف القسم في جدول الموظفين يشير إلى جدول الأقسام | علاقة واحد إلى متعدد داخل قاعدة البيانات</text>
+</svg>

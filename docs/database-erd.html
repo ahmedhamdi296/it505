@@ -9,51 +9,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4efe7;
-      --surface: #fffaf3;
-      --text: #1f1a17;
-      --muted: #64594f;
-      --brand: #7a4e2b;
-      --border: #e5d6c5;
+      --bg: #efede7;
+      --surface: #ffffff;
+      --text: #25211d;
+      --muted: #5e564b;
+      --brand: #2f3a44;
+      --border: #c8c0b3;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Cairo", "Tahoma", "Arial", sans-serif;
-      background: linear-gradient(180deg, #f9f2e8, var(--bg));
+      font-family: "Tahoma", "Arial", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.9;
+      line-height: 1.8;
     }
-    .page { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+    .page { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
     .hero, .section {
-      background: rgba(255, 250, 243, 0.94);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(70, 47, 25, 0.05);
+      border-radius: 6px;
+      padding: 22px 24px;
     }
-    .section { margin-top: 18px; }
+    .section { margin-top: 16px; }
     h1, h2 { margin: 0 0 12px; }
-    h1 { font-size: clamp(1.9rem, 4vw, 3rem); color: var(--brand); }
+    h1 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); color: var(--brand); }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); }
-    a { color: var(--brand); text-decoration: none; font-weight: 700; }
-    a:hover { text-decoration: underline; }
-    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+    .nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
     .nav a {
-      display: inline-flex;
-      padding: 10px 14px;
-      border-radius: 12px;
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .erd-figure {
+      margin: 0;
+      padding: 14px;
       background: #fff;
       border: 1px solid var(--border);
+      border-radius: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .erd-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #d5d0c6;
+      background: #fff;
+    }
+    .erd-figure figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.7;
     }
     pre {
       direction: ltr;
       text-align: left;
       margin: 0;
-      padding: 18px;
-      border-radius: 18px;
-      background: #fff;
+      padding: 16px;
+      border-radius: 6px;
+      background: #faf8f3;
       border: 1px solid var(--border);
       overflow: auto;
       font-size: 0.96rem;
@@ -67,7 +87,7 @@
   <main class="page">
     <section class="hero">
       <h1>مخطط قاعدة البيانات ERD</h1>
-      <p class="muted">يوضح هذا المخطط العلاقة بين جدول Department وجدول Employee داخل قاعدة البيانات.</p>
+      <p class="muted">يوضح هذا المخطط العلاقة بين جدول الأقسام وجدول الموظفين داخل قاعدة البيانات، وتظهر الحقول بالعربية والإنجليزية معًا.</p>
       <div class="nav">
         <a href="index.html">الرجوع إلى الفهرس</a>
         <a href="report.html">الرجوع إلى التقرير</a>
@@ -75,10 +95,17 @@
     </section>
 
     <section class="section">
+      <h2>الرسم التقليدي</h2>
+      <figure class="erd-figure">
+        <img src="erd/erd-hr-system.svg?v=classic" alt="مخطط ERD تقليدي يوضح جدول الأقسام وجدول الموظفين مع الحقول بالعربية والإنجليزية" />
+      </figure>
+    </section>
+
+    <section class="section">
       <h2>العلاقة بين الجداول</h2>
       <ul>
-        <li>كل Department يمكن أن يحتوي على عدة Employees.</li>
-        <li>كل Employee يرتبط بقسم واحد فقط من خلال DepartmentId.</li>
+        <li>كل قسم يمكن أن يحتوي على عدة موظفين.</li>
+        <li>كل موظف يرتبط بقسم واحد فقط من خلال معرّف القسم.</li>
       </ul>
     </section>
 
@@ -88,18 +115,18 @@
     DEPARTMENT ||--o{ EMPLOYEE : يحتوي
 
     DEPARTMENT {
-        int Id PK
-        string Code
-        string Name
-        date EstablishedDate
+      int المعرف / ID PK
+      string الكود / Code
+      string اسم_القسم / Department Name
+      date تاريخ_الإنشاء / Created At
     }
 
     EMPLOYEE {
-        int Id PK
-        string Code
-        string FullName
-        date HireDate
-        int DepartmentId FK
+      int المعرف / ID PK
+      string الكود / Code
+      string الاسم_الكامل / Full Name
+      date تاريخ_التعيين / Hire Date
+      int معرّف_القسم / Department ID FK
     }</code></pre>
     </section>
   </main>
