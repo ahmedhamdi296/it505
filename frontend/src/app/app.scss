@@ -62,49 +62,6 @@
 	backdrop-filter: blur(18px);
 }
 
-.hero-brand-row {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 16px;
-	direction: ltr;
-	padding: 2px 4px 6px;
-}
-
-.hero-brand-logo {
-	width: clamp(74px, 8vw, 102px);
-	height: clamp(74px, 8vw, 102px);
-	object-fit: contain;
-	display: block;
-	filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.2));
-}
-
-.hero-brand-logo-left {
-	justify-self: start;
-}
-
-.hero-brand-logo-right {
-	justify-self: end;
-}
-
-.hero-brand-chip {
-	justify-self: center;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 38px;
-	padding: 0 14px;
-	border-radius: 999px;
-	border: 1px solid rgba(255, 255, 255, 0.16);
-	background: rgba(255, 255, 255, 0.08);
-	color: var(--hero-title);
-	font-size: 0.82rem;
-	font-weight: 800;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-}
-
 .hero-copy {
 	min-width: 0;
 	text-align: center;
@@ -249,11 +206,6 @@
 		flex-wrap: wrap;
 	}
 
-	.hero-brand-row {
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		gap: 12px;
-	}
-
 	.top-links,
 	.control-strip {
 		width: 100%;
@@ -347,10 +299,6 @@
 	.hero {
 		grid-template-columns: 1fr;
 		padding: 20px;
-	}
-
-	.hero-brand-row {
-		padding: 0;
 	}
 
 	.toast {

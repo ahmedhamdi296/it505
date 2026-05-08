@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليل العرض التقديمي - HR System</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --surface: rgba(255, 250, 243, 0.96);
+      --surface-2: #fff;
+      --text: #1f1a17;
+      --muted: #64594f;
+      --brand: #7a4e2b;
+      --brand-2: #a35f2d;
+      --border: #e5d6c5;
+      --accent: #2f7a4f;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: block;
+      src: url('fonts/cairo-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+1EE00-1EEBB, U+1EEF0-1EEF1;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: block;
+      src: url('fonts/cairo-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(163, 95, 45, 0.12), transparent 30%),
+        radial-gradient(circle at top left, rgba(122, 78, 43, 0.08), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+    .page { max-width: 1180px; margin: 0 auto; padding: 32px 20px 60px; }
+    .hero, .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 14px 34px rgba(70, 47, 25, 0.06);
+    }
+    .hero { padding: 28px; }
+    .section { margin-top: 18px; padding: 24px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--brand-2);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.35; }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      color: var(--brand);
+    }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav a:hover { text-decoration: underline; }
+    .summary-grid, .two-col, .slide-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .summary-grid {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-top: 18px;
+    }
+    .two-col {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .slide-grid {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+    .summary-card, .note-card, .slide-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(70, 47, 25, 0.04);
+    }
+    .summary-card strong { display: block; color: var(--brand); margin-bottom: 8px; }
+    ul, ol { margin: 0; padding-inline-start: 22px; }
+    li { margin-bottom: 8px; }
+    .slide-card h3 { color: var(--brand); }
+    .label { font-weight: 800; color: var(--brand); }
+    .small { font-size: 0.96rem; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">HR System</p>
+      <h1>دليل العرض التقديمي للمشروع</h1>
+      <p class="muted">
+        هذا الملف يجمع كل التفاصيل التي تحتاجها لإنشاء العرض التقديمي النهائي: ترتيب الشرائح، النص المقترح لكل شريحة، الصور المطلوبة، وتقسيم الكلام على أعضاء الفريق.
+      </p>
+      <div class="pill">مناسب لـ PowerPoint أو Canva أو أي أداة عروض أخرى</div>
+      <div class="nav">
+        <a href="index.html">الرجوع إلى الفهرس</a>
+        <a href="report.html">التقرير النهائي</a>
+        <a href="video-script.html">نص الفيديو</a>
+        <a href="team-roles.html">توزيع الأدوار</a>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <strong>المدة المقترحة</strong>
+          8 إلى 10 دقائق للعرض الكامل، أو 6 إلى 8 دقائق إذا أردتم نسخة مختصرة.
+        </article>
+        <article class="summary-card">
+          <strong>عدد الشرائح</strong>
+          10 إلى 12 شريحة كحد مناسب حتى يكون العرض واضحًا وغير مزدحم.
+        </article>
+        <article class="summary-card">
+          <strong>أسلوب العرض</strong>
+          لغة عربية بسيطة مع مصطلحات تقنية ثابتة، وخط Cairo، وألوان دافئة عالية التباين.
+        </article>
+        <article class="summary-card">
+          <strong>الأصول المطلوبة</strong>
+          لقطات من الواجهة، ERD، النماذج، البحث، الحذف، والتنبيهات، مع صور الفريق.
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>كيف تستخدم هذا الملف</h2>
+      <div class="two-col">
+        <div class="note-card">
+          <h3>قبل بناء الشرائح</h3>
+          <ul>
+            <li>اجمع الصور المطلوبة من التطبيق قبل البدء في التصميم.</li>
+            <li>ثبت لونًا رئيسيًا واحدًا ولونًا ثانويًا فقط حتى يبقى الشكل متناسقًا.</li>
+            <li>استخدم نصًا قصيرًا على الشريحة، واترك الشرح التفصيلي للمقدم.</li>
+            <li>أضف اسم كل عضو وصورته في الشريحة الخاصة به أو قبل بدء الجزء الخاص به مباشرة.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>أثناء التسجيل</h3>
+          <ul>
+            <li>تحدثوا ببطء نسبيًا مع انتقالات واضحة بين الأجزاء.</li>
+            <li>استخدموا المؤشر أو التكبير فقط عند الحاجة لشرح الحقول أو الجدول.</li>
+            <li>أظهروا كل شاشة في الفيديو لعدة ثوانٍ حتى يلتقطها المشاهد بوضوح.</li>
+            <li>اختتموا دائمًا بجملة تلخص قيمة المشروع وما الذي يميّزه.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>الشرائح المقترحة بالتفصيل</h2>
+      <div class="slide-grid">
+        <article class="slide-card">
+          <h3>1. شريحة الغلاف</h3>
+          <p><span class="label">على الشريحة:</span> اسم المشروع، أسماء الفريق، الأكواد الطلابية، والجامعة أو المقرر إن وجد.</p>
+          <p><span class="label">ما يقوله المقدم:</span> تعريف سريع بالمشروع وهدفه العام من جملة أو جملتين.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة جذابة من الواجهة الرئيسية أو صورة تجميعية للمشروع.</p>
+          <p class="small"><span class="label">المدة:</span> 20 إلى 30 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>2. المشكلة التي يحلها المشروع</h3>
+          <p><span class="label">على الشريحة:</span> 3 نقاط مختصرة عن صعوبة إدارة الأقسام والموظفين يدويًا، وضرورة وجود واجهة سهلة وآمنة.</p>
+          <p><span class="label">ما يقوله المقدم:</span> شرح لماذا احتاج الفريق إلى هذا النظام وما الفائدة من تنظيم البيانات في مكان واحد.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> أي رسم بسيط أو أيقونات توضيحية للمشكلة.</p>
+          <p class="small"><span class="label">المدة:</span> 40 إلى 50 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>3. أهداف المشروع</h3>
+          <p><span class="label">على الشريحة:</span> واجهة واضحة، بحث سريع، إدخال وتعديل، تأكيد حذف، وتنبيهات للمستخدم.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يربط كل هدف بفائدة مباشرة للمستخدم النهائي.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> أيقونات صغيرة أو قائمة مرقمة بسيطة.</p>
+          <p class="small"><span class="label">المدة:</span> 40 إلى 50 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>4. التقنيات المستخدمة</h3>
+          <p><span class="label">على الشريحة:</span> .NET 10، ASP.NET Core Web API، Angular، Entity Framework Core، SQLite، HTML، SCSS، JSON.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يشرح لماذا اختار الفريق هذه التقنيات وكيف تعاونت معًا في بناء النظام.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> شريط تقني أو أيقونات التقنيات الرئيسية.</p>
+          <p class="small"><span class="label">المدة:</span> 45 إلى 60 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>5. تصميم قاعدة البيانات</h3>
+          <p><span class="label">على الشريحة:</span> ERD مع جدول Department، جدول Employee، والعلاقة واحد إلى متعدد.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يشرح نمط code-first، ولماذا الموظف يتبع قسمًا واحدًا بينما القسم يحتوي عدة موظفين.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> صورة ERD كاملة وواضحة من الملف المخصص للمخطط.</p>
+          <p class="small"><span class="label">المدة:</span> 60 إلى 75 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>6. الواجهة الرئيسية والتنقل</h3>
+          <p><span class="label">على الشريحة:</span> صورة للشاشة الرئيسية مع توضيح الأقسام الأساسية في الواجهة.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يوضح كيف ينتقل المستخدم بين شاشات الإضافة والبحث والتعديل والحذف.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة كاملة من الصفحة الرئيسية أو لوحة التحكم.</p>
+          <p class="small"><span class="label">المدة:</span> 45 إلى 60 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>7. البحث في الموظفين</h3>
+          <p><span class="label">على الشريحة:</span> حقول البحث بالاسم والكود وتاريخ التعيين، ثم جدول النتائج.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يشرح كيف تساعد الفلاتر على الوصول السريع للموظف المطلوب وكيف تظهر النتيجة في جدول واضح.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة لنموذج البحث مع لقطة ثانية لنتائج البحث.</p>
+          <p class="small"><span class="label">المدة:</span> 60 إلى 75 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>8. نماذج الإدخال والتعديل</h3>
+          <p><span class="label">على الشريحة:</span> نموذج القسم، نموذج الموظف، التحقق من الصحة، واختيار القسم من قائمة.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يشرح الحقول المطلوبة، وكيف يمنع التحقق الأخطاء قبل الحفظ.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة إضافة قسم + لقطة إضافة موظف.</p>
+          <p class="small"><span class="label">المدة:</span> 60 إلى 75 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>9. تأكيد الحذف والتنبيهات</h3>
+          <p><span class="label">على الشريحة:</span> نافذة التأكيد قبل الحذف، ورسائل النجاح والخطأ بعد العمليات.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يؤكد أن التطبيق لا ينفذ الحذف مباشرة، ويشرح لماذا التنبيهات مهمة لتجربة المستخدم.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة حذف فعلية + نافذة التأكيد + تنبيه نجاح أو خطأ.</p>
+          <p class="small"><span class="label">المدة:</span> 45 إلى 60 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>10. الخلاصة والقيمة المضافة</h3>
+          <p><span class="label">على الشريحة:</span> ملخص سريع يربط HCI، البحث، النماذج، والتنبيهات بقاعدة البيانات الآمنة.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يذكر أن المشروع يحقق المطلوب ويعرض أهم ما يميّزه وما يمكن تطويره لاحقًا.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> لقطة جميلة للواجهة أو شريحة ختامية بسيطة.</p>
+          <p class="small"><span class="label">المدة:</span> 30 إلى 45 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>11. التطوير المستقبلي</h3>
+          <p><span class="label">على الشريحة:</span> المصادقة، الصلاحيات حسب الدور، الترقيم الصفحات، وتوسيع البحث والتقارير.</p>
+          <p><span class="label">ما يقوله المقدم:</span> يوضح أن المشروع قابل للتطوير وأن هذه الخطوة طبيعية في أي نظام عملي.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> أيقونات مستقبلية أو سهم تطوير للأمام.</p>
+          <p class="small"><span class="label">المدة:</span> 30 إلى 40 ثانية.</p>
+        </article>
+        <article class="slide-card">
+          <h3>12. شريحة الشكر والأسئلة</h3>
+          <p><span class="label">على الشريحة:</span> شكراً لحسن الاستماع + أسماء الفريق مرة أخيرة.</p>
+          <p><span class="label">ما يقوله المقدم:</span> جملة ختامية قصيرة ثم فتح الباب للأسئلة.</p>
+          <p><span class="label">الصورة أو اللقطة:</span> خلفية بسيطة أو صورة الفريق.</p>
+          <p class="small"><span class="label">المدة:</span> 10 إلى 20 ثانية.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>تقسيم الكلام على أعضاء الفريق</h2>
+      <div class="two-col">
+        <div class="note-card">
+          <h3>العضو 1</h3>
+          <p>يبدأ العرض ويشرح المشكلة، الأهداف، والواجهة الرئيسية. هذا الجزء يحدد انطباع الجمهور عن المشروع، لذلك يفضل أن يكون واضحًا وسريعًا.</p>
+          <ul>
+            <li>الشريحة 1</li>
+            <li>الشريحة 2</li>
+            <li>الشريحة 6</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>العضو 2</h3>
+          <p>يتحدث عن التقنيات المستخدمة وقاعدة البيانات، ويشرح تصميم الجداول وعلاقة Department وEmployee.</p>
+          <ul>
+            <li>الشريحة 3</li>
+            <li>الشريحة 4</li>
+            <li>الشريحة 5</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>العضو 3</h3>
+          <p>مسؤول عن شرح البحث بالاسم والكود والتاريخ، مع توضيح جدول النتائج وأعمدته.</p>
+          <ul>
+            <li>الشريحة 7</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>العضو 4</h3>
+          <p>يشرح نماذج الإدخال والتعديل، والحقول المطلوبة، والتحقق من الصحة، واختيار القسم.</p>
+          <ul>
+            <li>الشريحة 8</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>العضو 5</h3>
+          <p>يشرح تأكيد الحذف والتنبيهات ثم يقدم الخلاصة والتطوير المستقبلي وشريحة الشكر.</p>
+          <ul>
+            <li>الشريحة 9</li>
+            <li>الشريحة 10</li>
+            <li>الشريحة 11</li>
+            <li>الشريحة 12</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>طريقة الربط بين الأجزاء</h3>
+          <p>يمكن لكل عضو أن ينهي بجملة تمهّد للجزء التالي، مثل: "بعد ما شفنا التصميم العام، ننتقل الآن إلى التفاصيل التقنية."</p>
+          <ul>
+            <li>اجعل الانتقالات قصيرة وواضحة.</li>
+            <li>لا تكرر نفس الفكرة أكثر من مرة في أكثر من شريحة.</li>
+            <li>إذا كان الوقت قصيرًا، ادمج الشريحة 11 مع الشريحة 10.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>قائمة الأصول التي يجب تجهيزها</h2>
+      <div class="two-col">
+        <div class="note-card">
+          <h3>لقطات من التطبيق</h3>
+          <ul>
+            <li>الشاشة الرئيسية.</li>
+            <li>نموذج إدخال القسم.</li>
+            <li>نموذج إدخال الموظف.</li>
+            <li>نموذج البحث مع الفلاتر.</li>
+            <li>جدول نتائج البحث.</li>
+            <li>نافذة تأكيد الحذف.</li>
+            <li>تنبيهات النجاح والخطأ.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>مواد مساعدة</h3>
+          <ul>
+            <li>مخطط ERD من ملف قاعدة البيانات.</li>
+            <li>صور أعضاء الفريق لكل عضو على شريحة أو أثناء دوره.</li>
+            <li>أيقونات بسيطة للتقنيات المستخدمة.</li>
+            <li>خلفية نظيفة لشريحة الغلاف والخاتمة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>عبارات انتقال جاهزة</h2>
+      <div class="two-col">
+        <div class="note-card">
+          <ul>
+            <li>بعد ما عرفنا فكرة المشروع، ننتقل الآن إلى المشكلة التي يعالجها.</li>
+            <li>بعد استعراض الهدف، نوضح التقنيات المستخدمة في التنفيذ.</li>
+            <li>بعد الشرح التقني، ننتقل إلى تصميم قاعدة البيانات والعلاقات بين الجداول.</li>
+            <li>الآن نعرض الواجهة الرئيسية ثم نبدأ في الشرح العملي للبحث والنماذج.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <ul>
+            <li>هذه الشاشة توضّح كيف يصل المستخدم إلى المعلومة بسرعة.</li>
+            <li>الجزء التالي مهم لأنه يمنع الأخطاء قبل حفظ البيانات.</li>
+            <li>قبل أن نختم، نراجع أهم ما يميز النظام وما الذي يمكن تطويره لاحقًا.</li>
+            <li>وفي النهاية نشكر لكم المتابعة، ونفتح الباب للأسئلة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>ملاحظات نهائية</h2>
+      <div class="two-col">
+        <div class="note-card">
+          <ul>
+            <li>اجعل كل شريحة تحتوي على فكرة واحدة رئيسية فقط.</li>
+            <li>استخدم الخط Cairo في العناوين والنصوص داخل العرض.</li>
+            <li>حافظ على تباين واضح بين الخلفية والنص حتى تكون القراءة سهلة.</li>
+            <li>لا تضع فقرات طويلة داخل الشريحة؛ استخدم نقاطًا مختصرة.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <ul>
+            <li>إذا كان لديك وقت محدود، اختصر الشرائح 11 و12 في شريحة واحدة ختامية.</li>
+            <li>يفضل أن يظهر اسم كل عضو وصورته قبل أو أثناء الجزء الخاص به.</li>
+            <li>في نسخة الإنتاج، الواجهة والخلفية تعملان على نفس الدومين ويُستخدم المسار النسبي <strong>/api</strong>.</li>
+            <li>هذا الملف يكفي لتصميم البريزنتيشن من الصفر دون الرجوع إلى مصادر أخرى.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">يمكنك فتح هذا الملف مباشرة وتوزيع محتواه على الشرائح داخل PowerPoint أو Canva أو أي أداة عروض تفضّلها.</p>
+  </main>
+</body>
+</html>
